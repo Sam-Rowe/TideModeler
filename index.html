@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Model abnormal tide heights on an open map: see what would flood or be revealed at anomalous sea levels. Open data: Open-Meteo, OpenStreetMap."
+    />
+    <title>TideModeler — abnormal tide flood mapper</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="view-app" class="view">
+        <header id="topbar">
+          <h1>TideModeler</h1>
+          <p class="tagline">What would an abnormal tide look like on the map?</p>
+          <nav>
+            <a href="#about" id="nav-about">About &amp; data sources</a>
+          </nav>
+        </header>
+        <div id="layout">
+          <aside id="sidebar">
+            <!-- controls injected by ui/controls.ts -->
+          </aside>
+          <div id="map"></div>
+        </div>
+      </div>
+      <div id="view-about" class="view hidden">
+        <!-- about page injected by ui/about.ts -->
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
