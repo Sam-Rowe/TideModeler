@@ -212,6 +212,10 @@ button.active {
   color: #92400e;
 }
 
+.stat-row.unsurveyed strong {
+  color: #475569;
+}
+
 .fit-note {
   margin-top: 8px;
 }

@@ -39,7 +39,7 @@ export interface ElevationGrid {
   cellAreaM2: number;
 }
 
-export type CellState = 'normal' | 'flooded' | 'exposed';
+export type CellState = 'normal' | 'flooded' | 'exposed' | 'unsurveyed';
 
 /** Per-cell classification for one moment in time. */
 export interface FloodStep {
@@ -57,6 +57,13 @@ export interface FloodStep {
   floodedAreaM2: number;
   newlyFloodedAreaM2: number;
   exposedAreaM2: number;
+  /**
+   * Area of open-water cells whose seabed is unsurveyed: at negative
+   * anomalies we cannot tell whether ground would be revealed, so these
+   * cells are excluded from the exposed-land figure instead of being
+   * guessed from the DEM water-surface value.
+   */
+  unsurveyedAreaM2: number;
 }
 
 export interface Preset {

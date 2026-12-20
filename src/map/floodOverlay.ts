@@ -89,8 +89,12 @@ export class FloodOverlay extends L.Layer {
       const h = nw.y - se.y + 0.75;
       if (state === 'flooded') {
         ctx.fillStyle = floodColor(step.depth[i]);
-      } else {
+      } else if (state === 'exposed') {
         ctx.fillStyle = exposedColor(step.exposure[i]);
+      } else {
+        // 'unsurveyed': open water with no seabed data — neutral hatching
+        // so it is never mistaken for modelled ground.
+        ctx.fillStyle = UNSURVEYED_COLOR;
       }
       ctx.fillRect(nw.x, se.y, w, h);
     }
@@ -105,6 +109,9 @@ export class FloodOverlay extends L.Layer {
     ctx.setLineDash([]);
   }
 }
+
+/** Neutral fill for open-water cells with no seabed data. */
+const UNSURVEYED_COLOR = 'rgba(100, 116, 139, 0.35)';
 
 /** Shallow → deep blue scale for flood depth (0 → 5+ m). */
 function floodColor(depthM: number): string {
@@ -132,4 +139,5 @@ function exposedColor(exposureM: number): string {
 export const LEGEND = {
   floodGradient: 'linear-gradient(to right, rgb(168,214,240), rgb(8,48,107))',
   exposedGradient: 'linear-gradient(to right, rgb(235,205,150), rgb(140,82,32))',
+  unsurveyedGradient: 'rgba(100, 116, 139, 0.35)',
 };

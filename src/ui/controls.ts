@@ -119,7 +119,8 @@ function buildSidebar(): void {
         <button type="button" data-anomaly="6">+6 m</button>
         <button type="button" data-anomaly="0">Reset</button>
       </div>
-      <p class="hint">Adds (or removes) this height from every tide level on the chosen date.</p>
+      <p class="hint">Adds (or removes) this height from every tide level on the chosen date.
+      The tool is aimed at abnormal <em>high</em> tides; negative offsets are indicative only.</p>
     </section>
 
     <section class="panel">
@@ -156,6 +157,7 @@ function buildSidebar(): void {
       <div id="legend" class="legend hidden">
         <div class="legend-row"><span class="swatch" style="background:${LEGEND.floodGradient}"></span> Flooded (colour = depth)</div>
         <div class="legend-row"><span class="swatch" style="background:${LEGEND.exposedGradient}"></span> Revealed land (negative anomaly)</div>
+        <div class="legend-row"><span class="swatch" style="background:${LEGEND.unsurveyedGradient}"></span> Unsurveyed water (no seabed data)</div>
       </div>
     </section>
 
@@ -398,10 +400,20 @@ function renderStats(step?: FloodStep): void {
     lines.push(`<div class="stat-row flooded"><span>Flooded (total)</span><strong>${formatArea(step.floodedAreaM2)}</strong></div>`);
     lines.push(`<div class="stat-row flooded"><span>…newly flooded vs normal tide</span><strong>${formatArea(step.newlyFloodedAreaM2)}</strong></div>`);
     lines.push(`<div class="stat-row exposed"><span>Revealed land (vs normal tide)</span><strong>${formatArea(step.exposedAreaM2)}</strong></div>`);
+    if (step.unsurveyedAreaM2 > 0) {
+      lines.push(`<div class="stat-row unsurveyed"><span>Unsurveyed water (seabed unknown)</span><strong>${formatArea(step.unsurveyedAreaM2)}</strong></div>`);
+    }
   }
   lines.push(`<p class="hint fit-note">Tide fit quality: ±${fit.rms.toFixed(2)} m RMS over ${fit.samples} hourly samples.</p>`);
   if (state.tideSourceNote) {
     lines.push(`<p class="hint fit-note">${state.tideSourceNote}</p>`);
+  }
+  if (state.anomalyM < 0) {
+    lines.push(
+      `<p class="hint fit-note">Negative-anomaly results are approximate: the elevation source ` +
+      `provides no seabed, so revealed land is only shown where real below-sea-level ground ` +
+      `exists; open water is marked “unsurveyed” rather than guessed.</p>`,
+    );
   }
   statsEl.innerHTML = lines.join('');
 }
